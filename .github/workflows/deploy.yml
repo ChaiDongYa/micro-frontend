@@ -1,0 +1,88 @@
+name: Deploy Micro Frontend
+
+on:
+  push:
+    branches: [main]
+
+env:
+  REGISTRY: registry.example.com
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      main: ${{ steps.changes.outputs.main }}
+      order: ${{ steps.changes.outputs.order }}
+      user: ${{ steps.changes.outputs.user }}
+      dashboard: ${{ steps.changes.outputs.dashboard }}
+      shared: ${{ steps.changes.outputs.shared }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: changes
+        run: |
+          echo "main=$(git diff --name-only HEAD~1 | grep -q 'apps/main\|packages' && echo true || echo false)" >> $GITHUB_OUTPUT
+          echo "order=$(git diff --name-only HEAD~1 | grep -q 'apps/app-order\|packages' && echo true || echo false)" >> $GITHUB_OUTPUT
+          echo "user=$(git diff --name-only HEAD~1 | grep -q 'apps/app-user\|packages' && echo true || echo false)" >> $GITHUB_OUTPUT
+          echo "dashboard=$(git diff --name-only HEAD~1 | grep -q 'apps/app-dashboard\|packages' && echo true || echo false)" >> $GITHUB_OUTPUT
+          echo "shared=$(git diff --name-only HEAD~1 | grep -q 'packages' && echo true || echo false)" >> $GITHUB_OUTPUT
+
+  build:
+    needs: detect-changes
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - app: main
+            path: apps/main
+          - app: app-order
+            path: apps/app-order
+          - app: app-user
+            path: apps/app-user
+          - app: app-dashboard
+            path: apps/app-dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter './packages/*' build
+      - run: pnpm --filter ${{ matrix.app }} build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-dist
+          path: ${{ matrix.path }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USER }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+      - name: Build and Push
+        run: |
+          for app in main app-order app-user app-dashboard; do
+            docker build -t ${{ env.REGISTRY }}/${app}:${{ github.sha }} -f apps/${app}/Dockerfile .
+            docker push ${{ env.REGISTRY }}/${app}:${{ github.sha }}
+          done
+      - name: Deploy
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_KEY }}
+          script: |
+            cd /opt/micro-frontend
+            docker-compose pull
+            docker-compose up -d --remove-orphans

@@ -1,0 +1,43 @@
+.loading-overlay {
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/** 全视口（主应用整页或 iframe 内整块视区） */
+.loading-overlay--global {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+/**
+ * 仅盖住父容器：父级需 position: relative | absolute | fixed，
+ * 且父级有明确高度（如 min-height），否则遮罩可能撑不开。
+ */
+.loading-overlay--container {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+.loading-box {
+  text-align: center;
+}
+.loading-box .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f0f0f0;
+  border-top-color: var(--ds-color-primary, #1677ff);
+  border-radius: 50%;
+  animation: ds-spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.loading-box p {
+  margin: 0;
+  font-size: var(--ds-font-size-base, 14px);
+  color: #666;
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [".env", ".env.local", "tsconfig.base.json"],
+  "globalEnv": ["NODE_ENV", "VITE_API_BASE"],
+  "pipeline": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "inputs": ["src/**", "tsconfig.json", "vite.config.ts", "package.json"]
+    },
+    "build:shared": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "inputs": ["src/**", "tsconfig.json", "package.json"]
+    },
+    "dev": { "cache": false, "persistent": true },
+    "lint": { "inputs": ["src/**", ".eslintrc.cjs"] },
+    "test": { "dependsOn": ["build"], "inputs": ["src/**", "tests/**"] },
+    "type-check": { "dependsOn": ["^build"], "inputs": ["src/**", "tsconfig.json"] },
+    "clean": { "cache": false }
+  }
+}

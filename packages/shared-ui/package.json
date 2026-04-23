@@ -1,0 +1,32 @@
+{
+  "name": "@project/shared-ui",
+  "version": "1.0.0",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "@project/shared-utils": "workspace:*",
+    "@project/shared-types": "workspace:*",
+    "@project/design-tokens": "workspace:*"
+  },
+  "peerDependencies": { "vue": "^3.4.0" },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "vue": "^3.4.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "typescript": "^5.3.0",
+    "vue-tsc": "^2.0.0",
+    "vite-plugin-dts": "^3.9.0"
+  }
+}

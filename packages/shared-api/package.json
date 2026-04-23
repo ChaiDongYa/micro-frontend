@@ -1,0 +1,16 @@
+{
+  "name": "@project/shared-api",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "module": "dist/index.mjs",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --external @project/shared-utils --external @project/shared-types",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch --external @project/shared-utils --external @project/shared-types"
+  },
+  "dependencies": {
+    "@project/shared-utils": "workspace:*",
+    "@project/shared-types": "workspace:*"
+  },
+  "devDependencies": { "tsup": "^8.0.0", "typescript": "^5.3.0" }
+}

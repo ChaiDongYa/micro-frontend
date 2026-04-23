@@ -1,0 +1,43 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-font-size-base);
+  line-height: var(--ds-line-height);
+  color: var(--ds-color-text);
+  background: var(--ds-color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  font-family: inherit;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 无界 Wujie 子应用容器为 iframe，浏览器对 iframe 有默认边框，这里统一去掉 */
+iframe[data-wujie-id],
+.layout-main iframe {
+  border: 0;
+  display: block;
+  outline: none;
+  vertical-align: top;
+}

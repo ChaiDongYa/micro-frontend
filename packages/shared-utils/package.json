@@ -1,0 +1,23 @@
+{
+  "name": "@project/shared-utils",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --external @project/shared-types",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch --external @project/shared-types"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dayjs": "^1.11.0",
+    "mitt": "^3.0.0",
+    "js-cookie": "^3.0.0",
+    "@project/shared-types": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "@types/js-cookie": "^3.0.0",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@project/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "设计令牌（CSS 变量），供 Vue / React 子应用与主应用共用",
+  "files": ["tokens.css", "README.md"],
+  "exports": {
+    ".": "./tokens.css",
+    "./tokens.css": "./tokens.css"
+  }
+}

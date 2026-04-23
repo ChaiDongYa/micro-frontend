@@ -1,0 +1,9 @@
+# 任意目录下的依赖（根目录、apps/*、packages/* 等）
+**/node_modules/
+node_modules/
+
+dist
+.turbo
+*.local
+.DS_Store
+.env.local
